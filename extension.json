@@ -468,6 +468,7 @@
 			"dependencies": [
 				"ext.echo.ui",
 				"mediawiki.user",
+				"mediawiki.DateFormatter",
 				"ext.echo.styles.special"
 			],
 			"messages": [
