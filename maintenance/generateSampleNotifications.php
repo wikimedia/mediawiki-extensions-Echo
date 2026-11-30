@@ -1,6 +1,6 @@
 <?php
 // phpcs:disable Generic.Files.LineLength -- Long html test examples
-// @phan-file-suppress PhanUndeclaredClassMethod, PhanUndeclaredClassConstant Other extensions used for testing purposes
+// @phan-file-suppress PhanUndeclaredClassConstant Other extensions used for testing purposes
 
 use MediaWiki\Content\WikitextContent;
 use MediaWiki\Extension\Notifications\Model\Event;
@@ -38,9 +38,7 @@ class GenerateSampleNotifications extends Maintenance {
 		'email',
 		'user-rights',
 		'cx',
-		'osm',
 		'edit-thanks',
-		'edu',
 		'page-connection',
 		'verify-email-reminder',
 	];
@@ -137,16 +135,8 @@ class GenerateSampleNotifications extends Maintenance {
 			$this->generateContentTranslation( $user );
 		}
 
-		if ( $this->shouldGenerate( 'osm', $types ) ) {
-			$this->generateOpenStackManager( $user, $agent );
-		}
-
 		if ( $this->shouldGenerate( 'edit-thanks', $types ) ) {
 			$this->generateEditThanks( $user, $agent, $otherUser );
-		}
-
-		if ( $this->shouldGenerate( 'edu', $types ) ) {
-			$this->generateEducationProgram( $user, $agent );
 		}
 
 		if ( $this->shouldGenerate( 'page-connection', $types ) ) {
@@ -437,36 +427,6 @@ class GenerateSampleNotifications extends Maintenance {
 		$this->addToPageContent( $this->generateNewPageTitle(), $agent, $content );
 	}
 
-	private function generateOpenStackManager( User $user, User $agent ) {
-		if ( !ExtensionRegistry::getInstance()->isLoaded( 'OpenStackManager' ) ) {
-			return;
-		}
-
-		$this->output( "Generating OpenStackManager notifications\n" );
-
-		foreach ( [ 'build-completed', 'reboot-completed', 'deleted' ] as $action ) {
-			Event::create( [
-				'type' => "osm-instance-$action",
-				'title' => Title::newFromText( "Moai" ),
-				'agent' => $user,
-				'extra' => [
-					'instanceName' => 'instance1',
-					'projectName' => 'TheProject',
-					'notifyAgent' => true,
-				],
-				'timestamp' => $this->getTimestamp(),
-			] );
-		}
-
-		Event::create( [
-			'type' => 'osm-projectmembers-add',
-			'title' => Title::newFromText( "Moai" ),
-			'agent' => $agent,
-			'extra' => [ 'userAdded' => $user->getId() ],
-			'timestamp' => $this->getTimestamp(),
-		] );
-	}
-
 	private function shouldGenerate( string $type, array $types ): bool {
 		return in_array( $type, $types );
 	}
@@ -539,43 +499,6 @@ class GenerateSampleNotifications extends Maintenance {
 		);
 		$output = $this->addTimestampToOutput( "System message for verify-email-reminder sent to {$user->getName()}" );
 		$this->output( "$output\n" );
-	}
-
-	private function generateEducationProgram( User $user, User $agent ) {
-		if ( !ExtensionRegistry::getInstance()->isLoaded( 'EducationProgram' ) ) {
-			$this->output( "Skipping EducationProgram. Extension not installed.\n" );
-			return;
-		}
-
-		$chem101 = Title::newFromText( 'School/Chemistry101' );
-		if ( !$chem101->exists() ) {
-			$this->addToPageContent( $chem101, $agent, "\nThis is the main page for the Chemistry 101 course\n" );
-		}
-
-		$notificationManager = EducationProgram\Extension::globalInstance()->getNotificationsManager();
-
-		$output = $this->addTimestampToOutput( "{$agent->getName()} is adding {$user->getName()} to {$chem101->getPrefixedText()} as instructor, student, campus volunteer and online volunteer" );
-		$this->output( "$output\n" );
-
-		$types = [
-			'ep-instructor-add-notification',
-			'ep-online-add-notification',
-			'ep-campus-add-notification',
-			'ep-student-add-notification',
-		];
-		foreach ( $types as $type ) {
-			$notificationManager->trigger(
-				$type,
-				[
-					'role-add-title' => $chem101,
-					'agent' => $agent,
-					'users' => [ $user->getId() ],
-				]
-			);
-		}
-
-		// NOTE: Not generating 'ep-course-talk-notification' for now
-		// as it requires a full setup to actually work (institution, course, instructors, students).
 	}
 
 	private function generateWikibase( User $user, User $agent ) {
