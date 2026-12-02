@@ -1189,7 +1189,7 @@
 		},
 		"EchoMaxMentionsInEditSummary": {
 			"value": 0,
-			"description": "Maximum nubmer of users that will be notified that they were linked from an edit summary or 0 for no notifications"
+			"description": "Maximum number of users that will be notified that they were linked from an edit summary or 0 for no notifications"
 		},
 		"EchoMentionsInEditSummaryBots": {
 			"value": false,
