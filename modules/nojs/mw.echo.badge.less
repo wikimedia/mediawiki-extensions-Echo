@@ -30,7 +30,7 @@
 		}
 
 		&:focus-visible {
-			box-shadow: 0 0 0 1px #fff, 0 0 0 3px #36c;
+			box-shadow: 0 0 0 1px @border-color-inverted-fixed, 0 0 0 3px @box-shadow-color-progressive--focus;
 			opacity: 1;
 
 			&::after {
@@ -50,11 +50,11 @@
 			font-size: 0.9em;
 			font-weight: bold;
 			padding: 0 0.3em;
-			border: @border-width-base @border-style-base @border-color-inverted;
+			border: @border-width-base @border-style-base @border-color-inverted-fixed;
 			border-radius: @border-radius-base;
 			background-color: @badge-counter-background-seen;
 			content: attr( data-counter-text );
-			color: @color-inverted;
+			color: @color-inverted-fixed;
 		}
 
 		&-dimmed {
