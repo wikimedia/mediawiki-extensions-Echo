@@ -6,7 +6,8 @@
 			"Shubha",
 			"Vikashegde",
 			"~aanzx",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"echo-desc": "ಸೂಚನಾ ವ್ಯವಸ್ಥೆ",
@@ -38,7 +39,7 @@
 	"notifications": "ಸೂಚನೆಗಳು",
 	"echo-displaynotificationsconfiguration-enabled-default-new-users-legend": "ಹೊಸ ಬಳಕೆದಾರರು",
 	"echo-specialpage": "ಸೂಚನೆಗಳು",
-	"echo-specialpage-pagination-numnotifications": "$1 {{PLURAL:$1|ಅಧಿಸೂಚನೆ|ಅಧಿಸೂಚನೆಗಳು}}",
+	"echo-specialpage-pagination-numnotifications": "$1 {{PLURAL:$1|ಸೂಚನೆ|ಸೂಚನೆಗಳು}}",
 	"echo-specialpage-pagefilters-title": "ಇತ್ತೀಚೆಗಿನ ಚಟುವಟಿಕೆ",
 	"echo-none": "ನಿಮಗೆ ಯಾವುದೇ ಸೂಚನೆಗಳಿಲ್ಲ",
 	"echo-notification-placeholder": "ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳು ಇಲ್ಲ.",
