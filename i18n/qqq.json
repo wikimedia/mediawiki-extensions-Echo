@@ -36,7 +36,8 @@
 			"Umherirrender",
 			"Urhixidur",
 			"Verdy p",
-			"రహ్మానుద్దీన్"
+			"రహ్మానుద్దీన్",
+			"Srf123"
 		]
 	},
 	"echo-desc": "{{desc|name=Echo|url=https://www.mediawiki.org/wiki/Extension:Echo}} The [https://www.mediawiki.org/wiki/Help:Notifications MediaWiki help] page gives notes on the terminology in this extension.",
@@ -103,7 +104,7 @@
 	"notifications": "{{doc-special|Notifications}}\n{{Identical|Notification}}",
 	"tooltip-pt-notifications-alert": "This is used for the title (mouseover text) of the alert notifications user tool.",
 	"tooltip-pt-notifications-notice": "This is used for the title (mouseover text) of the notice notifications user tool.",
-	"tooltip-pt-notifications": "This is used for the title (mouseover text) of the combined notifications user tool.",
+	"tooltip-pt-notifications": "This is used for the title (mouseover text) of the combined notifications user tool.\n\n{{gender}}",
 	"echo-displaynotificationsconfiguration": "{{doc-special|DisplayNotificationsConfiguration}}\n\nThis could be rephrased as \"Display the configuration of Notifications\".",
 	"echo-displaynotificationsconfiguration-summary": "Summary of the DisplayNotificationsConfiguration special page",
 	"echo-displaynotificationsconfiguration-notifications-by-category-header": "Header on DisplayNotificationsConfiguration for a list of which notifications are in each category",
@@ -273,9 +274,9 @@
 	"echo-foreign-wiki-lang": "{{optional}}\nTitle of the wiki for which you're seeing foreign notifications:\n\nParameters:\n* $1 - the name of the site (e.g. 'Wikipedia', 'Wikiversity', ...)\n* $2 - the language of the website (e.g. 'English', 'Deutsch', ...)",
 	"echo-badge-count": "{{optional}}\nUsed only for the two Echo badges shown on the personal toolbar.\nParameters:\n* $1 - Formatted notification count.  However, for 100 or greater, 100 will be passed.",
 	"echo-blacklist": "{{ignored}} Site-wide list of accounts that cannot trigger notifications. Can be overridden by users at [[Special:MyPage/Echo-whitelist]].",
+	"grant-echo-read-notifications": "{{doc-grant|grant-echo-read-notifications}}",
 	"right-echo-create": "{{doc-right|echo-create}}",
 	"action-echo-create": "{{doc-action|echo-create}}",
-	"grant-echo-read-notifications": "{{doc-grant|grant-echo-read-notifications}}",
 	"right-echo-read-notifications": "{{doc-right|echo-read-notifications}}",
 	"action-echo-read-notifications": "{{doc-action|echo-read-notifications}}",
 	"right-manage-all-push-subscriptions": "{{doc-right|manage-all-push-subscriptions}}",
