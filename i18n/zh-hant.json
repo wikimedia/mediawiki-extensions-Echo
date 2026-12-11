@@ -34,6 +34,7 @@
 			"一個正常人",
 			"列维劳德",
 			"沈澄心",
+			"臺灣象象",
 			"逆襲的天邪鬼"
 		]
 	},
@@ -200,7 +201,7 @@
 	"notification-header-user-unblocked": "{{GENDER:$1|您}}已解除封鎖",
 	"notification-body-user-blocked": "{{GENDER:$1|您}}已被 $2 封鎖。",
 	"notification-body-user-blocked-expiring": "{{GENDER:$1|您}}已被從$2直到$3禁止使用。",
-	"notification-body-user-blocked-indefinite": "{{GENDER:$1|您}}已被從$2開始無限期禁止使用。",
+	"notification-body-user-blocked-indefinite": "{{GENDER:$1|您}}已被無限期禁止$2。",
 	"notification-body-user-blocked-scope-sitewide": "編輯整個網站",
 	"notification-body-user-blocked-scope-partial": "編輯某些頁面、命名空間、或操作",
 	"notification-body-user-unblocked": "您的帳戶上的封鎖已移除。",
