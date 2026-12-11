@@ -102,7 +102,6 @@ class PageEventIngress extends DomainEventIngress implements
 			if ( in_array( $thresholdCount, $thresholds ) ) {
 				$notificationMapper = new NotificationMapper();
 				$notifications = $notificationMapper->fetchByUser( $userIdentity, 10, null, [ 'thank-you-edit' ] );
-				/** @var Notification $notification */
 				foreach ( $notifications as $notification ) {
 					if ( $notification->getEvent()->getExtraParam( 'editCount' ) === $thresholdCount ) {
 						LoggerFactory::getInstance( 'Echo' )->debug(
