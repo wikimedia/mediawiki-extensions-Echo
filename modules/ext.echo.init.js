@@ -22,8 +22,14 @@ function initDesktop() {
 		history.replaceState( null, '', url );
 	}
 
+	let badgeFirstClickHandler = null;
+
 	// Activate OOUI
-	$( () => {
+	const initBadges = () => {
+		if ( badgeFirstClickHandler ) {
+			// Already set up by an early click, see below
+			return;
+		}
 		const maxNotificationCount = require( './config.json' ).EchoMaxNotificationCount,
 			pollingRate = require( './config.json' ).EchoPollForUpdates,
 			documentTitle = document.title,
@@ -262,6 +268,7 @@ function initDesktop() {
 			e.preventDefault();
 		}
 		$allNotifBadges.on( 'click', badgeFirstClick );
+		badgeFirstClickHandler = badgeFirstClick;
 
 		function pollForNotificationCountUpdates() {
 			for ( const section in badgeControllers ) {
@@ -280,7 +287,18 @@ function initDesktop() {
 
 		setTimeout( pollStart, 60 * 1000 );
 
+	};
+
+	// The badges are links to Special:Notifications. A click after this script
+	// has run, but before the page has finished loading, would follow that link
+	// instead of opening the popup. Set up the badges at once in that case.
+	$( document ).on( 'click', 'a[data-mw-notifications-section]', function ( e ) {
+		if ( !badgeFirstClickHandler ) {
+			initBadges();
+			badgeFirstClickHandler.call( this, e );
+		}
 	} );
+	$( initBadges );
 
 }
 
@@ -312,10 +330,9 @@ function initMobile() {
 	}
 }
 
-$( () => {
-	if ( mw.config.get( 'wgMFMode' ) ) {
-		initMobile();
-	} else {
-		initDesktop();
-	}
-} );
+if ( mw.config.get( 'wgMFMode' ) ) {
+	$( initMobile );
+} else {
+	// Not on DOM ready, so that early clicks on the badges can be caught
+	initDesktop();
+}
