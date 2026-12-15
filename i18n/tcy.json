@@ -9,6 +9,7 @@
 		]
 	},
 	"prefs-echo": "ಸೂಚನೆಲು",
+	"prefs-echosubscriptions": "ಈ ಗಟನೆಲೆ ಬಗ್ಗೆ ಎಂಕ್ ತೆರಿಪಾಲೆ",
 	"notifications": "ಸೂಚನೆಲು",
 	"tooltip-pt-notifications-alert": "{{GENDER:|ಈರೆನ}} ಎಚ್ಚರಿಕೆ ಸಂದೇಸೊಲು",
 	"echo-displaynotificationsconfiguration-enabled-default-existing-users-legend": "ಅಸ್ತಿತ್ವೋಡು ಉಪ್ಪಿ ಗಳಸುನಾರ್",
