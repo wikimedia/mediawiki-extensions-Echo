@@ -1263,9 +1263,6 @@
 	"ServiceWiringFiles": [
 		"ServiceWiring.php"
 	],
-	"ConfigRegistry": {
-		"Echo": "MediaWiki\\Config\\GlobalVarConfig::newInstance"
-	},
 	"DatabaseVirtualDomains": [
 		"virtual-echo",
 		"virtual-echo-shared"

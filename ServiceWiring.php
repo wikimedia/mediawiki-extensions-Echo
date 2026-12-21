@@ -22,13 +22,13 @@ use MediaWiki\Storage\NameTableStore;
 return [
 
 	'EchoAttributeManager' => static function ( MediaWikiServices $services ): AttributeManager {
-		$echoConfig = $services->getConfigFactory()->makeConfig( 'Echo' );
+		$config = $services->getMainConfig();
 
 		return new AttributeManager(
-			$echoConfig->get( 'EchoNotifications' ),
-			$echoConfig->get( 'EchoNotificationCategories' ),
-			$echoConfig->get( 'DefaultNotifyTypeAvailability' ),
-			$echoConfig->get( 'NotifyTypeAvailabilityByCategory' ),
+			$config->get( 'EchoNotifications' ),
+			$config->get( 'EchoNotificationCategories' ),
+			$config->get( 'DefaultNotifyTypeAvailability' ),
+			$config->get( 'NotifyTypeAvailabilityByCategory' ),
 			$services->getUserGroupManager(),
 			$services->getUserOptionsLookup()
 		);
@@ -54,18 +54,18 @@ return [
 	'EchoPushNotificationServiceClient' => static function (
 		MediaWikiServices $services
 	): NotificationServiceClient {
-		$echoConfig = $services->getConfigFactory()->makeConfig( 'Echo' );
+		$config = $services->getMainConfig();
 		$client = new NotificationServiceClient(
 			$services->getHttpRequestFactory(),
 			$services->getFormatterFactory()->getStatusFormatter( RequestContext::getMain() ),
-			$echoConfig->get( 'EchoPushServiceBaseUrl' )
+			$config->get( 'EchoPushServiceBaseUrl' )
 		);
 		$client->setLogger( LoggerFactory::getInstance( 'Echo' ) );
 		return $client;
 	},
 
 	'EchoPushSubscriptionManager' => static function ( MediaWikiServices $services ): SubscriptionManager {
-		$echoConfig = $services->getConfigFactory()->makeConfig( 'Echo' );
+		$config = $services->getMainConfig();
 		// Use the shared virtual domain for push subscriptions
 		$loadBalancerFactory = $services->getDBLoadBalancerFactory();
 		$loadBalancer = $loadBalancerFactory->getLoadBalancer( DbDomains::VIRTUAL_SHARED_DOMAIN );
@@ -100,7 +100,7 @@ return [
 			$dbDomain
 		);
 
-		$maxSubscriptionsPerUser = $echoConfig->get( 'EchoPushMaxSubscriptionsPerUser' );
+		$maxSubscriptionsPerUser = $config->get( 'EchoPushMaxSubscriptionsPerUser' );
 
 		return new SubscriptionManager(
 			$dbw,
