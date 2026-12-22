@@ -223,11 +223,19 @@ class ForeignWikiRequest {
 			}
 
 			if ( !isset( $results[$wiki] ) ) {
+				// MultiHttpClient leaves 'error' empty when the request itself
+				// worked, e.g. for an HTTP error status or a body that is not JSON
+				$error = $response['response']['error'] ?? '';
+				if ( $error === '' ) {
+					$error = $statusCode >= 200 && $statusCode <= 299 ?
+						'Empty or invalid JSON in the response body' :
+						"HTTP status $statusCode";
+				}
 				LoggerFactory::getInstance( 'Echo' )->warning(
 					'Failed to fetch API response from {wiki}. Error: {error}',
 					[
 						'wiki' => $wiki,
-						'error' => $response['response']['error'] ?? 'unknown',
+						'error' => $error,
 						'statusCode' => $statusCode,
 						'response' => $response['response'],
 						'request' => $reqs[$wiki],
