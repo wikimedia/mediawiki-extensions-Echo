@@ -126,7 +126,7 @@ class ForeignWikiRequest {
 					LoggerFactory::getInstance( 'Echo' )->warning(
 						__METHOD__ . ': Unexpected CSRF token API response from {wiki}',
 						[
-							'wiki' => $wiki,
+							'wiki' => $w,
 							'response' => $response,
 						]
 					);
