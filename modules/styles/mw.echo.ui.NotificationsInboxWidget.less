@@ -24,7 +24,10 @@
 		padding-top: 0.5em;
 		margin-top: -0.5em;
 		top: 0;
-		z-index: 2;
+		// Notification items lift their text and buttons with z-index: 2 above
+		// their clickable backdrop (see mw.echo.ui.NotificationItemWidget.less).
+		// The sticky toolbar must stay above those parts when items scroll under it.
+		z-index: 3;
 		background-color: @background-color-base;
 		box-shadow: 0 2px 0 0 rgba( 0, 0, 0, 0.1 );
 	}
