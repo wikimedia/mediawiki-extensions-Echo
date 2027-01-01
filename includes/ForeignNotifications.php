@@ -177,6 +177,13 @@ class ForeignNotifications {
 					$this->counts[$section] += $data['count'];
 					$this->wikis[$section][] = $wiki;
 
+					if ( $data['ts'] === UnreadWikis::DEFAULT_TS ) {
+						// The other wiki counted unread notifications but could not load
+						// the newest one to take its time. The placeholder is not a real
+						// date and cannot be formatted back, so leave this time unknown.
+						continue;
+					}
+
 					$timestamp = new MWTimestamp( $data['ts'] );
 					$this->wikiTimestamps[$wiki][$section] = $timestamp;
 
