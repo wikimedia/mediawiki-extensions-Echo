@@ -13,7 +13,10 @@ use Wikimedia\Rdbms\IDatabase;
  */
 class UnreadWikis {
 
-	private const DEFAULT_TS = '00000000000000';
+	/**
+	 * Timestamp returned by getUnreadCounts() when a wiki stored no timestamp for a section
+	 */
+	public const DEFAULT_TS = '00000000000000';
 	private const DEFAULT_TS_DB = '00010101010101';
 
 	/**
